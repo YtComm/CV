@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sr. Project Manager — Application</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --ink:#0a0a0a;
+    --paper:#faf9f6;
+    --acid:#dfff1a;
+    --coral:#ff4d6d;
+    --gray:#6b6b6b;
+    --line: rgba(10,10,10,0.1);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  .wrap{
+    max-width:780px;
+    margin:0 auto;
+    padding:0 24px 100px;
+  }
+
+  /* ---- top bar ---- */
+  .topbar{
+    background:var(--ink);
+    color:var(--acid);
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.05em;
+    padding:14px 24px;
+    text-align:center;
+    text-transform:uppercase;
+  }
+
+  /* ---- hero ---- */
+  .hero{
+    padding-top:56px;
+    padding-bottom:36px;
+  }
+  .tagrow{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:28px;
+  }
+  .tag{
+    background:var(--ink);
+    color:var(--acid);
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    font-weight:700;
+    padding:7px 14px;
+    border-radius:100px;
+    letter-spacing:0.02em;
+    opacity:0;
+    transform:translateY(8px) rotate(-2deg);
+    animation:tagIn 0.5s ease forwards;
+  }
+  .tag:nth-child(2){animation-delay:0.1s; transform:translateY(8px) rotate(1.5deg);}
+  .tag:nth-child(3){animation-delay:0.2s; transform:translateY(8px) rotate(-1deg);}
+  .tag.coral{background:var(--coral); color:var(--ink);}
+  @keyframes tagIn{
+    to{opacity:1; transform:translateY(0) rotate(0);}
+  }
+
+  h1{
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:clamp(40px, 7.5vw, 72px);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+    text-transform:uppercase;
+    margin:0;
+  }
+  h1 .line{
+    display:block;
+    overflow:hidden;
+  }
+  h1 .line span{
+    display:block;
+    transform:translateY(110%);
+    animation:lineUp 0.6s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  h1 .line:nth-child(1) span{animation-delay:0.05s;}
+  h1 .line:nth-child(2) span{animation-delay:0.18s;}
+  h1 .hl{
+    background:var(--acid);
+    padding:0 8px;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  @keyframes lineUp{
+    to{transform:translateY(0);}
+  }
+
+  .hero .sub{
+    margin-top:24px;
+    font-size:18px;
+    line-height:1.55;
+    color:#2b2b2b;
+    max-width:560px;
+    font-weight:500;
+    opacity:0;
+    animation:fadeIn 0.6s ease forwards;
+    animation-delay:0.5s;
+  }
+  @keyframes fadeIn{
+    to{opacity:1;}
+  }
+
+  /* ---- counter strip (signature) ---- */
+  .counters{
+    margin:48px 0 56px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+    border:3px solid var(--ink);
+  }
+  .counter{
+    padding:24px 18px;
+    border-right:3px solid var(--ink);
+    text-align:left;
+  }
+  .counter:last-child{border-right:none;}
+  .counter .num{
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:clamp(26px, 4.5vw, 38px);
+    line-height:1;
+    letter-spacing:-0.01em;
+  }
+  .counter .label{
+    margin-top:8px;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--gray);
+  }
+
+  /* ---- body sections ---- */
+  .section{
+    margin-bottom:44px;
+  }
+  .section-tag{
+    display:inline-block;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink);
+    background:var(--acid);
+    padding:4px 10px;
+    margin-bottom:16px;
+    transform:rotate(-1deg);
+  }
+  .section h2{
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:clamp(22px, 3.2vw, 28px);
+    text-transform:uppercase;
+    line-height:1.1;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  .section p{
+    font-size:16px;
+    line-height:1.7;
+    color:#2b2b2b;
+    margin:0 0 14px;
+    max-width:620px;
+  }
+  .section p strong{
+    background:var(--ink);
+    color:var(--paper);
+    padding:1px 6px;
+    font-weight:700;
+  }
+
+  hr.div{
+    border:none;
+    border-top:3px solid var(--ink);
+    margin:56px 0;
+  }
+
+  /* ---- conviction / signature block 2 ---- */
+  .conviction{
+    background:var(--ink);
+    color:var(--paper);
+    padding:40px 32px;
+    margin:48px 0;
+    position:relative;
+    transform:rotate(-0.4deg);
+  }
+  .conviction::before{
+    content:"";
+    position:absolute;
+    top:-10px; left:24px;
+    width:60px; height:20px;
+    background:var(--coral);
+    transform:rotate(-3deg);
+  }
+  .conviction .mark{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--acid);
+    display:block;
+    margin-bottom:18px;
+  }
+  .conviction p{
+    font-family:'Archivo', sans-serif;
+    font-size:clamp(19px, 2.6vw, 23px);
+    font-weight:500;
+    line-height:1.5;
+    margin:0 0 16px;
+    max-width:none;
+    color:var(--paper);
+  }
+  .conviction p:last-child{margin-bottom:0;}
+  .conviction .acc{
+    color:var(--acid);
+    font-weight:900;
+  }
+
+  /* ---- closing ---- */
+  .closing p{
+    font-size:16px;
+    line-height:1.7;
+    color:#2b2b2b;
+    margin:0 0 16px;
+    max-width:600px;
+  }
+  .sign{
+    margin-top:32px;
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:26px;
+    text-transform:uppercase;
+  }
+  .meta{
+    margin-top:6px;
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:var(--gray);
+  }
+
+  .footer-strip{
+    margin-top:60px;
+    background:var(--acid);
+    padding:16px 20px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+
+  @media (max-width:600px){
+    .counters{grid-template-columns:1fr; }
+    .counter{border-right:none; border-bottom:3px solid var(--ink);}
+    .counter:last-child{border-bottom:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-delay:0s !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">application · sr. project manager · confetti design studio</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tagrow">
+      <span class="tag">4+ YRS EXPERIENCE</span>
+      <span class="tag coral">REMOTE READY</span>
+      <span class="tag">OPS-MINDED PM</span>
+    </div>
+    <h1>
+      <span class="line"><span>Backbone is</span></span>
+      <span class="line"><span>my <span class="hl">job title.</span></span></span>
+    </h1>
+    <p class="sub">You said it yourself — this role is the backbone of all your operations. I've spent four years being exactly that for programs, cohorts, and teams that couldn't afford to wobble.</p>
+  </div>
+
+  <div class="counters">
+    <div class="counter">
+      <div class="num" data-count="3" data-suffix=" Cr+">0</div>
+      <div class="label">P&amp;L owned</div>
+    </div>
+    <div class="counter">
+      <div class="num" data-count="1200" data-suffix="+">0</div>
+      <div class="label">community built</div>
+    </div>
+    <div class="counter">
+      <div class="num" data-count="85" data-suffix="%">0</div>
+      <div class="label">manual work cut</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <span class="section-tag">01 — what i've actually run</span>
+    <h2>Multiple moving programs, one calm operator</h2>
+    <p>Juggling multiple design sprints with a small team and a client who wants results <em>and</em> a trophy for it isn't a new problem to me — it's the job I've had for four years, just with different nouns. <strong>Full P&amp;L ownership</strong> on ₹3 Cr+ cohorts. Mentor and stakeholder coordination across timelines that never sit still. The part where the trains run on time isn't the glamorous part of the job, but it's the part everything else depends on.</p>
+  </div>
+
+  <div class="section">
+    <span class="section-tag">02 — how i keep teams from drowning</span>
+    <h2>I automate the boring parts so the team can be brilliant at the rest</h2>
+    <p>I built an internal tracker and event-management tool that <strong>automated 85% of operational workflows</strong>, cutting our dependency on outsourced tools to zero. I redesigned a workflow and renegotiated vendor terms to cut costs in half. If a process is repeating itself, I'm already building the thing that makes it stop needing me.</p>
+  </div>
+
+  <div class="conviction">
+    <span class="mark">why I'd be good at this, specifically</span>
+    <p>A Sr. PM at a design studio isn't managing tasks — they're managing <span class="acc">tension</span>. Between what the client imagines and what the timeline allows. Between the designer's instinct and the deadline's math. I've spent four years standing exactly in that tension, for founders, mentors, and 1,200+ builders who needed someone keeping score while they did the actual work.</p>
+    <p>I don't have an agency background. I have something arguably more useful: the instinct to spot where a process is about to snap, before it does.</p>
+  </div>
+
+  <div class="closing">
+    <p>I'm comfortable fully remote, available to start quickly, and genuinely energized by the idea of being the person a creative team can lean on without thinking twice.</p>
+    <div class="sign">Yatish Govind</div>
+    <div class="meta">+91 9148081100 · yatishgovind2000@gmail.com</div>
+  </div>
+
+  <div class="footer-strip">
+    <span>status: ready to ship</span>
+    <span>location: remote / Delhi</span>
+    <span>start: immediate</span>
+  </div>
+
+</div>
+
+<script>
+  function animateCount(el){
+    const target = parseFloat(el.getAttribute('data-count'));
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(target * eased);
+      el.textContent = val + suffix;
+      if(progress < 1){
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = target + suffix;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const counters = document.querySelectorAll('.num');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        animateCount(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  counters.forEach(c => observer.observe(c));
+
+  // fallback in case IntersectionObserver doesn't fire (e.g. already in view on load)
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      counters.forEach(c => {
+        if(c.textContent === '0'){
+          animateCount(c);
+        }
+      });
+    }, 800);
+  });
+</script>
+
+</body>
+</html>
