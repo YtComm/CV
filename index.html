@@ -280,6 +280,54 @@
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:0.01ms !important; animation-delay:0s !important;}
   }
+
+  /* ---- scroll reveal system ---- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal-tag{
+    opacity:0;
+    transform:translateY(10px) rotate(-2deg);
+    transition:opacity 0.5s ease, transform 0.5s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal-tag.in{
+    opacity:1;
+    transform:translateY(0) rotate(-1deg);
+  }
+  .reveal-counters .counter{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal-counters.in .counter{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal-counters.in .counter:nth-child(1){transition-delay:0s;}
+  .reveal-counters.in .counter:nth-child(2){transition-delay:0.12s;}
+  .reveal-counters.in .counter:nth-child(3){transition-delay:0.24s;}
+  .reveal-conviction{
+    opacity:0;
+    transform:translateY(24px) rotate(0deg);
+    transition:opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal-conviction.in{
+    opacity:1;
+    transform:translateY(0) rotate(-0.4deg);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .reveal-tag, .reveal-counters .counter, .reveal-conviction{
+      opacity:1 !important;
+      transform:none !important;
+      transition:none !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -301,8 +349,7 @@
     <p class="sub">You said it yourself — this role is the backbone of all your operations. I've spent four years being exactly that for programs, cohorts, and teams that couldn't afford to wobble.</p>
   </div>
 
-  <div class="counters">
-    <div class="counter">
+  <div class="counters reveal-counters">    <div class="counter">
       <div class="num" data-count="3" data-suffix=" Cr+">0</div>
       <div class="label">P&amp;L owned</div>
     </div>
@@ -316,32 +363,29 @@
     </div>
   </div>
 
-  <div class="section">
+  <div class="section reveal">
     <span class="section-tag">01 — what i've actually run</span>
     <h2>Multiple moving programs, one calm operator</h2>
     <p>Juggling multiple design sprints with a small team and a client who wants results <em>and</em> a trophy for it isn't a new problem to me — it's the job I've had for four years, just with different nouns. <strong>Full P&amp;L ownership</strong> on ₹3 Cr+ cohorts. Mentor and stakeholder coordination across timelines that never sit still. The part where the trains run on time isn't the glamorous part of the job, but it's the part everything else depends on.</p>
   </div>
 
-  <div class="section">
+  <div class="section reveal">
     <span class="section-tag">02 — how i keep teams from drowning</span>
     <h2>I automate the boring parts so the team can be brilliant at the rest</h2>
     <p>I built an internal tracker and event-management tool that <strong>automated 85% of operational workflows</strong>, cutting our dependency on outsourced tools to zero. I redesigned a workflow and renegotiated vendor terms to cut costs in half. If a process is repeating itself, I'm already building the thing that makes it stop needing me.</p>
   </div>
 
-  <div class="conviction">
-    <span class="mark">why I'd be good at this, specifically</span>
+  <div class="conviction reveal-conviction">    <span class="mark">why I'd be good at this, specifically</span>
     <p>A Sr. PM at a design studio isn't managing tasks — they're managing <span class="acc">tension</span>. Between what the client imagines and what the timeline allows. Between the designer's instinct and the deadline's math. I've spent four years standing exactly in that tension, for founders, mentors, and 1,200+ builders who needed someone keeping score while they did the actual work.</p>
     <p>I don't have an agency background. I have something arguably more useful: the instinct to spot where a process is about to snap, before it does.</p>
   </div>
 
-  <div class="closing">
-    <p>I'm comfortable fully remote, available to start quickly, and genuinely energized by the idea of being the person a creative team can lean on without thinking twice.</p>
+  <div class="closing reveal">    <p>I'm comfortable fully remote, available to start quickly, and genuinely energized by the idea of being the person a creative team can lean on without thinking twice.</p>
     <div class="sign">Yatish Govind</div>
     <div class="meta">+91 9148081100 · yatishgovind2000@gmail.com</div>
   </div>
 
-  <div class="footer-strip">
-    <span>status: ready to ship</span>
+  <div class="footer-strip reveal">    <span>status: ready to ship</span>
     <span>location: remote / Delhi</span>
     <span>start: immediate</span>
   </div>
@@ -389,6 +433,32 @@
         }
       });
     }, 800);
+  });
+
+  // ---- scroll reveal system ----
+  const revealEls = document.querySelectorAll('.reveal, .reveal-counters, .reveal-conviction');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // tag pills in the hero re-trigger their own entrance via CSS keyframes already;
+  // ensure anything already in view on load reveals immediately without waiting on scroll
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      revealEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight && rect.bottom > 0){
+          el.classList.add('in');
+        }
+      });
+    }, 100);
   });
 </script>
 
